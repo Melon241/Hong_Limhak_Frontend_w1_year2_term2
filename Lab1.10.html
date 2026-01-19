@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="search-input" placeholder="Search item...">
+    <ul id="items-list"></ul>
+</body>
+<script>
+    const text = document.getElementById("search-input");
+    const itemlist = document.getElementById("items-list");
+    let items = ["Book", "Pen", "Pencil", "Paper", "Backpack"];
+
+    function render(input){
+        itemlist.innerHTML = "";
+        for(const item of items){
+            if (item.toLowerCase().includes(input.toLowerCase())){
+                const list = document.createElement("li");
+                list.textContent = item;
+                itemlist.appendChild(list);
+            }
+        }
+        
+    }
+    text.addEventListener("keyup", (event) => {
+        render(event.target.value);
+    })
+
+
+</script>
+</html>
